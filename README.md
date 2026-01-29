@@ -99,6 +99,10 @@ npm run test:e2e
 GniUzPXTAMA2xVnX7peYaWPtZ3iawT8RhvjWmhBtzD54
 ```
 
+**Explorer Links:**
+- [Program on Solana Explorer](https://explorer.solana.com/address/GniUzPXTAMA2xVnX7peYaWPtZ3iawT8RhvjWmhBtzD54?cluster=devnet)
+- [Program on Solscan](https://solscan.io/account/GniUzPXTAMA2xVnX7peYaWPtZ3iawT8RhvjWmhBtzD54?cluster=devnet)
+
 ## SDK Usage
 
 ```typescript
@@ -129,6 +133,52 @@ await program.methods
 ```
 
 ## Architecture
+
+```
+                                    BLIND LAUNCH FLOW
+
+    ┌──────────────┐                                      ┌──────────────┐
+    │   Bidder 1   │──┐                                   │   Claimer 1  │
+    │  (Wallet A)  │  │                                   │  (Wallet X)  │◄─┐
+    └──────────────┘  │                                   └──────────────┘  │
+    ┌──────────────┐  │  encrypted bids                   ┌──────────────┐  │  stealth
+    │   Bidder 2   │──┼─────────────────┐                 │   Claimer 2  │◄─┤  proofs
+    │  (Wallet B)  │  │                 │                 │  (Wallet Y)  │  │
+    └──────────────┘  │                 │                 └──────────────┘  │
+    ┌──────────────┐  │                 ▼                 ┌──────────────┐  │
+    │   Bidder 3   │──┘         ┌──────────────┐         │   Claimer 3  │◄─┘
+    │  (Wallet C)  │            │   Inco TEE   │         │  (Wallet Z)  │
+    └──────────────┘            │              │         └──────────────┘
+                                │  [encrypted] │                 ▲
+                                │  bid storage │                 │
+                                └──────┬───────┘                 │
+                                       │                         │
+                                       │ aggregate               │
+                                       │ only                    │
+                                       ▼                         │
+                                ┌──────────────┐                 │
+                                │   Creator    │                 │
+                                │              │                 │
+                                │ sees: $1M    │                 │
+                                │ sets cap:    │                 │
+                                │ $800k        │                 │
+                                └──────┬───────┘                 │
+                                       │                         │
+                                       ▼                         │
+                    ┌─────────────────────────────────┐          │
+                    │      BLIND LAUNCH PROGRAM       │          │
+                    │                                 │          │
+                    │  • Pro-rata allocation          │──────────┘
+                    │  • Stealth verification         │
+                    │  • Refund distribution          │
+                    │                                 │
+                    └─────────────────────────────────┘
+
+    PRIVACY GUARANTEES:
+    ✓ No one sees individual bid amounts (encrypted in Inco TEE)
+    ✓ Creator sees only aggregate total
+    ✓ Claim wallets (X,Y,Z) are UNLINKABLE to bid wallets (A,B,C)
+```
 
 ### Discretionary Cap Model
 

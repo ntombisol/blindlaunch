@@ -76,3 +76,8 @@ Cargo.lock
 
 # TypeScript
 *.tsbuildinfo
+
+# Next.js
+.next/
+out/
+.vercel

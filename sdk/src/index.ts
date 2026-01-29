@@ -1,7 +1,7 @@
 /**
  * Blind Launch SDK
  *
- * Privacy-preserving token launches on Solana using FHE and MPC.
+ * Privacy-preserving token launches on Solana using TEE encryption and MPC.
  *
  * @example
  * ```typescript

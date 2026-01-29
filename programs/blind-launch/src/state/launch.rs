@@ -127,10 +127,10 @@ pub struct EncryptedBid {
     /// Hash of the bid for commitment (Poseidon hash of encrypted values)
     pub commitment: [u8; 32],
 
-    /// Encrypted bid amount (FHE ciphertext from Inco)
+    /// Encrypted bid amount (TEE ciphertext from Inco)
     pub encrypted_amount: [u8; 64],
 
-    /// Encrypted max price bidder is willing to pay (FHE ciphertext)
+    /// Encrypted max price bidder is willing to pay (TEE ciphertext)
     pub encrypted_max_price: [u8; 64],
 
     /// Stealth public key for result encryption

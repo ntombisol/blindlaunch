@@ -93,7 +93,7 @@ pub fn handler(
     let bid_index = launch.bid_count;
     launch.bid_count = launch.bid_count.checked_add(1).ok_or(BlindLaunchError::Overflow)?;
 
-    // In production with Inco: perform FHE homomorphic addition
+    // In production with Inco: aggregate encrypted amounts via TEE
     // launch.encrypted_total_amount = fhe_add(launch.encrypted_total_amount, encrypted_amount);
     // For hackathon: we'll handle this off-chain or via Inco CPI
 

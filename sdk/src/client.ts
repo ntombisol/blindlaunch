@@ -172,8 +172,8 @@ export class BlindLaunchClient {
    * @returns BidResult with signature and commitment (SAVE THE COMMITMENT!)
    */
   async submitBid(params: SubmitBidParams): Promise<BidResult> {
-    // Step 1: Encrypt the bid using Inco FHE
-    console.log('Encrypting bid with Inco FHE...');
+    // Step 1: Encrypt the bid using Inco TEE
+    console.log('Encrypting bid with Inco TEE...');
     const encryptedBid = await this.encryption.encryptBid(params.amount, params.maxPrice);
     console.log(`Bid encrypted. Commitment: ${encryptedBid.commitment.toString('hex').slice(0, 16)}...`);
 
