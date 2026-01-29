@@ -1,0 +1,37 @@
+[package]
+name = "blind-launch"
+version = "0.1.0"
+description = "Privacy-preserving token launch mechanism using FHE and MPC"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "blind_launch"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
+anchor-spl = "0.32.1"
+
+# MagicBlock VRF for randomness (hackathon sponsor)
+# Uses ephemeral rollups for fast, free VRF
+ephemeral-vrf-sdk = { version = "0.2", features = ["anchor"] }
+
+# Keccak hashing for stealth signature verification
+solana-keccak-hasher = "2.2"
+
+# Arcium MPC for private clearing price computation (hackathon sponsor)
+# Commented out - requires Arcium toolchain, using manual resolution for hackathon
+# arcium-anchor = "0.6.5"
+
+# Inco Lightning for encrypted state
+# Note: Enable CPI feature for cross-program invocation to Inco
+# inco-lightning = { version = "0.1.4", features = ["cpi"] }
+# Commented out until we verify the crate is available on crates.io

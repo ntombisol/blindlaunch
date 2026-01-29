@@ -1,0 +1,28 @@
+{
+  "name": "@blind-launch/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Blind Launch - Privacy-preserving token launches on Solana",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "test:e2e": "npx ts-node src/test-e2e.ts",
+    "test:bid": "npx ts-node src/test-bid.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@inco/solana-sdk": "latest",
+    "@solana/web3.js": "^1.95.0",
+    "@noble/curves": "^1.4.0",
+    "@noble/hashes": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
